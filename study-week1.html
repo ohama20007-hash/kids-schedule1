@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7세 예비초등 일주일 학습지 (A4 인쇄용)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ECEAE4;
+      color: #1F2937;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* Screen Toolbar (Hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 20px;
+      color: #4F46E5;
+    }
+
+    .day-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4B5563;
+      background: #F3F4F6;
+      padding: 5px 10px;
+      border-radius: 9999px;
+    }
+    .day-link:hover { background: #E0E7FF; color: #4338CA; }
+
+    .print-btn {
+      background: #4F46E5;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9999px;
+      padding: 10px 20px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .print-btn:hover { background: #4338CA; }
+
+    /* A4 Sheet Container */
+    .pages-wrap {
+      width: 210mm;
+      margin: 20px auto 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #FFFFFF;
+      padding: 12mm 14mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Header */
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #4F46E5;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .day-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-pill {
+      background: #4F46E5;
+      color: #FFFFFF;
+      font-family: 'Jua', sans-serif;
+      font-size: 18px;
+      padding: 4px 14px;
+      border-radius: 9999px;
+    }
+
+    .day-theme {
+      font-family: 'Jua', sans-serif;
+      font-size: 20px;
+      color: #111827;
+    }
+
+    .meta-box {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* Sections */
+    .section-box {
+      border: 2px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+
+    .section-box.math { border-color: #93C5FD; background: #F8FAFC; }
+    .section-box.korean { border-color: #FCD34D; background: #FFFDF7; }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 17px;
+      margin: 0;
+    }
+    .sec-title.math-title { color: #1D4ED8; }
+    .sec-title.kor-title { color: #B45309; }
+
+    .batchim-pill {
+      background: #FEF3C7;
+      border: 1.5px solid #F59E0B;
+      color: #92400E;
+      font-family: 'Jua', sans-serif;
+      font-size: 15px;
+      padding: 2px 12px;
+      border-radius: 9999px;
+    }
+
+    /* Math Grid */
+    .math-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+    }
+
+    .math-item {
+      background: #FFFFFF;
+      border: 1.5px solid #DBEAFE;
+      border-radius: 10px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .num-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3B82F6;
+      margin-right: 8px;
+    }
+
+    .ans-box {
+      display: inline-block;
+      width: 46px;
+      height: 30px;
+      border: 2px dashed #93C5FD;
+      border-radius: 6px;
+      background: #FFFFFF;
+    }
+
+    .word-problem {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #DBEAFE;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .eq-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E40AF;
+    }
+
+    /* Korean Grid with Crosshair Writing Boxes */
+    .word-box-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+    }
+
+    .word-card {
+      background: #FFFFFF;
+      border: 1.5px solid #FDE68A;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .word-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .word-main {
+      font-family: 'Jua', sans-serif;
+      font-size: 24px;
+      color: #111827;
+    }
+
+    .word-hint {
+      font-size: 12px;
+      color: #6B7280;
+    }
+
+    .trace-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .trace-cell {
+      height: 38px;
+      border: 1.5px solid #FCD34D;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jua', sans-serif;
+      font-size: 21px;
+      color: #D1D5DB;
+      position: relative;
+      background-image:
+        linear-gradient(to right, transparent 49.5%, #FEF3C7 49.5%, #FEF3C7 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, #FEF3C7 49.5%, #FEF3C7 50.5%, transparent 50.5%);
+    }
+
+    .trace-cell.blank { color: transparent; }
+
+    .mini-quiz {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #FDE68A;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sentence-box {
+      margin-top: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #FDE68A;
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sentence-model {
+      font-family: 'Jua', sans-serif;
+      font-size: 18px;
+      color: #111827;
+    }
+
+    .sentence-trace {
+      font-family: 'Jua', sans-serif;
+      font-size: 18px;
+      color: #D1D5DB;
+      border-bottom: 1.5px dashed #FCD34D;
+      padding-bottom: 3px;
+    }
+
+    .sentence-blank {
+      height: 24px;
+      border-bottom: 1.5px dashed #FCD34D;
+    }
+
+    /* Footer */
+    .sheet-footer {
+      border-top: 2px dashed #E5E7EB;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #4B5563;
+    }
+
+    .stamp-circle {
+      width: 56px;
+      height: 56px;
+      border: 2px dashed #F59E0B;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Jua', sans-serif;
+      font-size: 11px;
+      line-height: 1.25;
+      color: #D97706;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Print Exact A4 Rules */
+    @media print {
+      html, body {
+        background: #FFFFFF;
+        width: 210mm;
+      }
+      .toolbar { display: none !important; }
+      .pages-wrap {
+        width: 100%;
+        margin: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 100%;
+        height: 277mm;
+        padding: 4mm 6mm;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-title">✏️ 7세 예비초등 일주일 학습지 (A4 7장)</div>
+      <nav class="day-nav" aria-label="일차별 이동">
+        <a href="#day-1" class="day-link">1일차</a>
+        <a href="#day-2" class="day-link">2일차</a>
+        <a href="#day-3" class="day-link">3일차</a>
+        <a href="#day-4" class="day-link">4일차</a>
+        <a href="#day-5" class="day-link">5일차</a>
+        <a href="#day-6" class="day-link">6일차</a>
+        <a href="#day-7" class="day-link">7일차</a>
+      </nav>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ A4 인쇄하기 / PDF로 저장</button>
+  </div>
+
+  <div class="pages-wrap" id="pagesWrap"></div>
+
+  <script>
+    const DAYS = [
+      {
+        num: 1,
+        day: '1일차',
+        theme: '10 이하 덧셈 · ㄱ 받침',
+        mathTitle: '수학 ① : 한 자리 수 더하기 (합이 10 이하)',
+        mathProblems: ['3 + 4 =', '5 + 2 =', '6 + 3 =', '4 + 5 =', '2 + 7 =', '1 + 8 =', '5 + 5 =', '3 + 6 ='],
+        mathBonus: '사탕 3개가 있었는데 4개를 더 받았어요. 모두 몇 개일까요?',
+        batchim: 'ㄱ 받침',
+        korTitle: '한글 ① : ㄱ 받침 글자 익히기',
+        korWords: [
+          { word: '박', hint: '둥근 박' },
+          { word: '책', hint: '읽는 책' },
+          { word: '수박', hint: '시원한 수박' },
+          { word: '학교', hint: '신나는 학교' }
+        ],
+        quiz: 'ㄱ 받침이 들어간 글자에 ○표 하세요:   [  가   /   책   /   나   /   박  ]',
+        sentence: '수박이 정말 커요.'
+      },
+      {
+        num: 2,
+        day: '2일차',
+        theme: '10 이하 뺄셈 · ㄴ 받침',
+        mathTitle: '수학 ② : 10 이하에서 빼기',
+        mathProblems: ['8 - 3 =', '9 - 4 =', '7 - 2 =', '10 - 6 =', '6 - 1 =', '9 - 5 =', '8 - 6 =', '10 - 3 ='],
+        mathBonus: '사과가 9개 있었는데 4개를 먹었어요. 몇 개 남았을까요?',
+        batchim: 'ㄴ 받침',
+        korTitle: '한글 ② : ㄴ 받침 글자 익히기',
+        korWords: [
+          { word: '눈', hint: '하얀 눈' },
+          { word: '산', hint: '높은 산' },
+          { word: '우산', hint: '비 오는 날 우산' },
+          { word: '신발', hint: '예쁜 신발' }
+        ],
+        quiz: 'ㄴ 받침이 들어간 글자에 ○표 하세요:   [  산   /   물   /   눈   /   집  ]',
+        sentence: '눈이 오는 산에 가요.'
+      },
+      {
+        num: 3,
+        day: '3일차',
+        theme: '10과 몇 더하기 · ㄹ 받침',
+        mathTitle: '수학 ③ : 10 + 몇, 십몇 + 몇 (받아올림 없음)',
+        mathProblems: ['10 + 4 =', '12 + 3 =', '15 + 2 =', '11 + 6 =', '13 + 5 =', '14 + 4 =', '16 + 3 =', '10 + 9 ='],
+        mathBonus: '연필이 12자루 있어요. 5자루를 더 받으면 모두 몇 자루일까요?',
+        batchim: 'ㄹ 받침',
+        korTitle: '한글 ③ : ㄹ 받침 글자 익히기',
+        korWords: [
+          { word: '달', hint: '밤하늘 달' },
+          { word: '별', hint: '반짝 별' },
+          { word: '물', hint: '시원한 물' },
+          { word: '연필', hint: '글씨 쓰는 연필' }
+        ],
+        quiz: 'ㄹ 받침이 들어간 글자에 ○표 하세요:   [  달   /   곰   /   별   /   밥  ]',
+        sentence: '하늘에 달과 별이 떠요.'
+      },
+      {
+        num: 4,
+        day: '4일차',
+        theme: '십몇에서 빼기 · ㅁ 받침',
+        mathTitle: '수학 ④ : 십몇 - 몇 (받아내림 없음)',
+        mathProblems: ['15 - 3 =', '17 - 4 =', '18 - 5 =', '14 - 2 =', '16 - 6 =', '19 - 7 =', '13 - 1 =', '15 - 5 ='],
+        mathBonus: '구슬 16개 중에서 친구에게 4개를 주었어요. 몇 개 남았을까요?',
+        batchim: 'ㅁ 받침',
+        korTitle: '한글 ④ : ㅁ 받침 글자 익히기',
+        korWords: [
+          { word: '곰', hint: '커다란 곰' },
+          { word: '봄', hint: '따뜻한 봄' },
+          { word: '밤', hint: '맛있는 밤' },
+          { word: '구름', hint: '몽실몽실 구름' }
+        ],
+        quiz: 'ㅁ 받침이 들어간 글자에 ○표 하세요:   [  봄   /   옷   /   곰   /   공  ]',
+        sentence: '봄날 하늘에 구름이 있어요.'
+      },
+      {
+        num: 5,
+        day: '5일차',
+        theme: '10이 넘는 덧셈 · ㅂ 받침',
+        mathTitle: '수학 ⑤ : 10을 만들어 더하기 (받아올림 입문)',
+        mathProblems: ['8 + 3 =', '9 + 4 =', '7 + 5 =', '6 + 6 =', '9 + 2 =', '8 + 5 =', '7 + 4 =', '9 + 6 ='],
+        mathBonus: '바나나 8개와 귤 5개가 있어요. 모두 몇 개일까요? (10을 먼저 만들어보세요!)',
+        batchim: 'ㅂ 받침',
+        korTitle: '한글 ⑤ : ㅂ 받침 글자 익히기',
+        korWords: [
+          { word: '밥', hint: '맛있는 밥' },
+          { word: '집', hint: '우리 집' },
+          { word: '입', hint: '웃는 입' },
+          { word: '컵', hint: '물 마시는 컵' }
+        ],
+        quiz: 'ㅂ 받침이 들어간 글자에 ○표 하세요:   [  집   /   산   /   컵   /   달  ]',
+        sentence: '우리 집에서 밥을 먹어요.'
+      },
+      {
+        num: 6,
+        day: '6일차',
+        theme: '10이 넘는 수 뺄셈 · ㅅ·ㅇ 받침',
+        mathTitle: '수학 ⑥ : 10에서 먼저 빼기 (받아내림 입문)',
+        mathProblems: ['12 - 4 =', '13 - 5 =', '11 - 3 =', '14 - 6 =', '12 - 5 =', '11 - 4 =', '15 - 7 =', '13 - 6 ='],
+        mathBonus: '과자 12개 중에서 4개를 먹었어요. 몇 개 남았을까요?',
+        batchim: 'ㅅ · ㅇ 받침',
+        korTitle: '한글 ⑥ : ㅅ · ㅇ 받침 글자 익히기',
+        korWords: [
+          { word: '옷', hint: '예쁜 옷' },
+          { word: '빗', hint: '머리 빗' },
+          { word: '공', hint: '동그란 공' },
+          { word: '빵', hint: '고소한 빵' }
+        ],
+        quiz: 'ㅇ 받침이 들어간 글자에 ○표 하세요:   [  공   /   옷   /   빵   /   밥  ]',
+        sentence: '새 옷을 입고 공을 차요.'
+      },
+      {
+        num: 7,
+        day: '7일차',
+        theme: '일주일 총정리 퀴즈!',
+        mathTitle: '수학 ⑦ : 덧셈 · 뺄셈 종합 실력 테스트',
+        mathProblems: ['7 + 6 =', '14 - 5 =', '9 + 8 =', '16 - 8 =', '12 + 5 =', '18 - 4 =', '8 + 7 =', '13 - 7 ='],
+        mathBonus: '사탕 8개와 초콜릿 5개가 있어요. 모두 몇 개일까요?',
+        batchim: '받침 총정리',
+        korTitle: '한글 ⑦ : 배운 받침 글자 총정리',
+        korWords: [
+          { word: '가방', hint: 'ㅇ 받침 가방' },
+          { word: '꽃', hint: '예쁜 꽃' },
+          { word: '김밥', hint: 'ㅁ · ㅂ 받침' },
+          { word: '물감', hint: 'ㄹ · ㅁ 받침' }
+        ],
+        quiz: '받침이 있는 글자만 찾아 동그라미 하세요:   [  나   /   꽃   /   김   /   아  ]',
+        sentence: '가방에 연필과 책을 넣어요.'
+      }
+    ];
+
+    document.getElementById('pagesWrap').innerHTML = DAYS.map(d => `
+      <section class="sheet" id="day-${d.num}">
+        <div>
+          <header class="sheet-header">
+            <div class="day-badge">
+              <span class="day-pill">${d.day}</span>
+              <span class="day-theme">${d.theme}</span>
+            </div>
+            <div class="meta-box">
+              <span>이름: ___________</span>
+              <span>날짜: ___월 ___일</span>
+              <span>맞은 개수: ___ / 9</span>
+            </div>
+          </header>
+
+          <!-- MATH -->
+          <div class="section-box math">
+            <div class="sec-header">
+              <h2 class="sec-title math-title">🔢 ${d.mathTitle}</h2>
+            </div>
+            <div class="math-grid">
+              ${d.mathProblems.map((p, idx) => `
+                <div class="math-item">
+                  <span><span class="num-tag">(${idx + 1})</span>${p}</span>
+                  <span class="ans-box"></span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="word-problem">
+              <div><strong>(9) 생각 쑥쑥:</strong> ${d.mathBonus}</div>
+              <div class="eq-row">
+                <span>식 : __________________________</span>
+                <span>답 : (         )개</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOREAN -->
+          <div class="section-box korean">
+            <div class="sec-header">
+              <h2 class="sec-title kor-title">✏️ ${d.korTitle}</h2>
+              <span class="batchim-pill">오늘의 대표: ${d.batchim}</span>
+            </div>
+            <div class="word-box-row">
+              ${d.korWords.map(w => `
+                <div class="word-card">
+                  <div class="word-head">
+                    <span class="word-main">${w.word}</span>
+                    <span class="word-hint">${w.hint}</span>
+                  </div>
+                  <div class="trace-row">
+                    <div class="trace-cell">${w.word}</div>
+                    <div class="trace-cell">${w.word}</div>
+                    <div class="trace-cell blank">.</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="mini-quiz">
+              <span><strong>⭐ 받침 찾기:</strong> ${d.quiz}</span>
+            </div>
+            <div class="sentence-box">
+              <div style="font-size: 13px; font-weight: 700; color: #92400E;">📖 소리 내어 읽고, 아래 줄에 또박또박 써보기</div>
+              <div class="sentence-model">${d.sentence}</div>
+              <div class="sentence-trace">${d.sentence}</div>
+              <div class="sentence-blank"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="sheet-footer">
+          <div>
+            <strong>부모님 한마디:</strong> 오늘도 끝까지 집중해서 푼 우리 아이 최고예요! 👏
+          </div>
+          <div class="stamp-circle">참 잘했어요<br/>도장 쾅!</div>
+        </footer>
+      </section>
+    `).join('');
+  </script>
+</body>
+</html>
